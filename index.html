@@ -316,22 +316,24 @@ modal.onclick=e=>{if(e.target===modal&&e.target.closest('dialog')&&!e.target.mat
 
 const shows=[
  ['BIOFACH','Nuremberg, Germany','02','Feb',16,19],
+ ['Natural Products Expo West','Anaheim, California','03','Mar',2,5,'Anaheim Convention Center · Exhibit halls open March 3–5.'],
  ['FOODEX Japan','Tokyo, Japan','03','Mar',9,12],
  ['Expo ANTAD & Alimentaria','Guadalajara, Mexico','04','Apr',27,29],
  ['THAIFEX – Anuga Asia','Bangkok, Thailand','05','May',25,29],
  ['Fine Food Australia','Sydney, Australia','09','Sep',6,9],
  ['Natexpo','Paris, France','09','Sep',26,28],
+ ['Americas Food & Beverage Show & Conference','Miami Beach, Florida','09','Sep',27,29,'Miami Beach Convention Center'],
  ['Espacio Food & Service','Santiago, Chile','09','Sep',28,30],
  ['Anuga','Cologne, Germany','10','Oct',9,13]
 ];
-shows.forEach(([name,city,month,abbr,start,end])=>{
+shows.forEach(([name,city,month,abbr,start,end,venue])=>{
  const btn=document.createElement('button');
  const date=day=>'2027-'+month+'-'+String(day).padStart(2,'0');
  const dates=abbr+' '+start+'–'+end+', 2027';
  btn.setAttribute('aria-label','Request a meeting at '+name+', '+city+', '+dates);
  btn.innerHTML=`<time datetime="${date(start)}"><span>${abbr}</span>${start}–${end}</time><span><strong>${name}</strong><small>${city}</small></span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg>`;
  btn.onclick=()=>{
- contactPanel(name,`<p>${city} · ${dates}</p>`,
+ contactPanel(name,`<p>${city} · ${dates}${venue?"<br>"+venue:""}</p>`,
  `<input type="hidden" name="show" value="${name}"><input type="hidden" name="location" value="${city}">
  <div class="pair"><label>Preferred day<select name="day">${Array.from({length:end-start+1},(_,i)=>'<option>'+abbr+' '+(start+i)+', 2027</option>').join('')}</select></label><label>Time in ${city.split(',')[0]}<input type="time" name="time"></label></div>`,
  'What would you like to discuss?', 'Meeting request | '+name+' 2027');
