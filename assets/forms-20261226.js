@@ -1,6 +1,7 @@
 // Only a confirmed Formspree response counts as a lead. Never send form contents to GA4.
 const wolfpakFormTypes={
  '/consultation.html':'consultation',
+ '/discovery-call.html':'discovery_call',
  '/market-readiness.html':'market_readiness',
  '/distribution-guide.html':'distribution_guide',
  '/first-ship-guide.html':'first_ship_guide',
@@ -20,6 +21,8 @@ document.querySelectorAll('.demo-form, form[data-lead-form]').forEach(form=>{
  if(!button||!status)return;
  let submitting=false,sent=false;
  const reset=form.querySelector('[type=reset]'),originalLabel=button.textContent;
+ const lang=form.dataset.language||'en';
+ const msg=({en:{sending:'Sending…',error:'Could not confirm delivery. Please try again or email info@wolfpakbrands.com.',success:'Thank you. We received your inquiry.',call:'Thank you. We received your discovery call request and will contact you to confirm availability.',sent:'Sent'},es:{sending:'Enviando…',error:'No pudimos confirmar el envío. Inténtalo nuevamente o escribe a info@wolfpakbrands.com.',success:'Gracias. Recibimos tu consulta.',call:'Gracias. Recibimos tu solicitud y te contactaremos para confirmar disponibilidad.',sent:'Enviado'},pt:{sending:'Enviando…',error:'Não foi possível confirmar o envio. Tente novamente ou escreva para info@wolfpakbrands.com.',success:'Obrigado. Recebemos sua consulta.',call:'Obrigado. Recebemos sua solicitação e entraremos em contato para confirmar a disponibilidade.',sent:'Enviado'}})[lang]||{};
  if(reset)form.addEventListener('reset',e=>{
   if(submitting){e.preventDefault();return}
   sent=false;button.disabled=false;button.textContent=originalLabel;status.textContent='';
@@ -30,7 +33,7 @@ document.querySelectorAll('.demo-form, form[data-lead-form]').forEach(form=>{
   submitting=true;
   button.disabled=true;
   if(reset)reset.disabled=true;
-  status.textContent='Sending…';
+  status.textContent=msg.sending;
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
   try{
    const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'},signal:controller.signal});
@@ -40,18 +43,18 @@ document.querySelectorAll('.demo-form, form[data-lead-form]').forEach(form=>{
    submitting=false;
    button.disabled=false;
    if(reset)reset.disabled=false;
-   status.textContent='Could not confirm delivery. Please try again or email info@wolfpakbrands.com.';
+   status.textContent=msg.error;
    return;
   }finally{clearTimeout(timer)}
   submitting=false;
   if(reset){form.reset();reset.disabled=false;}
   sent=true;
   button.disabled=true;
-  status.textContent='Thank you. We received your inquiry.';
-  button.textContent='Sent';
+  status.textContent=form.dataset.formType==='discovery_call'?msg.call:msg.success;
+  button.textContent=msg.sent;
   try{
-   const formType=wolfpakFormTypes[window.location.pathname]||'consultation';
-   if(typeof gtag==='function')gtag('event','generate_lead',{send_to:'G-KL37H24170',form_type:formType});
+   const formType=form.dataset.formType||wolfpakFormTypes[window.location.pathname]||'consultation';
+   if(typeof gtag==='function')gtag('event','generate_lead',{send_to:'G-KL37H24170',form_type:formType,language:lang});
   }catch{}
  });
 });
