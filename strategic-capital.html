@@ -801,7 +801,7 @@
           <div class="eyebrow">Inquiry form</div>
           <h3>Send a strategic capital inquiry</h3>
           <p>Use this form to start a private conversation around investors, operators, brands, capital readiness, or a strategic growth situation that needs a sharper commercial lens.</p>
-          <form class="contact-form" accept-charset="UTF-8" action="https://formspree.io/f/mbdzopnj" method="POST">
+          <form class="contact-form" data-lead-form="strategic_capital" accept-charset="UTF-8" action="https://formspree.io/f/mbdzopnj" method="POST">
             <div class="field-grid">
               <label>First name*
                 <input name="first_name" placeholder="First name" required type="text" />
@@ -833,6 +833,7 @@
             <input name="_next" type="hidden" value="https://wolfpakbrands.com/thank-you" />
             <input name="_captcha" type="hidden" value="false" />
             <button class="submit-btn" type="submit">Submit inquiry</button>
+          <p class="form-result" role="status" aria-live="polite"></p>
           </form>
           <div class="contact-note">This page is meant to open a strategic conversation, not to create a public solicitation. If there is a real fit, the next step is a direct discussion around the situation, the opportunity, and the type of support that may be useful.</div>
         </div>
@@ -884,5 +885,6 @@
       });
     })();
   </script>
+<script src="/assets/forms.js"></script>
 </body>
 </html>

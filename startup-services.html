@@ -611,7 +611,7 @@
 
         <article class="contact-card">
           <h3>Startup inquiry</h3>
-          <form class="contact-form" accept-charset="UTF-8" action="https://formspree.io/f/mbdzopnj" method="POST">
+          <form class="contact-form" data-lead-form="startup_services" accept-charset="UTF-8" action="https://formspree.io/f/mbdzopnj" method="POST">
             <div class="field-grid">
               <label>First name*
                 <input name="first_name" type="text" placeholder="First name" required />
@@ -635,6 +635,7 @@
             <input type="hidden" name="_next" value="https://wolfpakbrands.com/thank-you" />
             <input type="hidden" name="_captcha" value="false" />
             <button class="submit-btn" type="submit">Send startup inquiry</button>
+          <p class="form-result" role="status" aria-live="polite"></p>
           </form>
         </article>
       </div>
@@ -686,5 +687,6 @@
     })();
   </script>
 
+<script src="/assets/forms.js"></script>
 </body>
 </html>
