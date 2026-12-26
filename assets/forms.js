@@ -1,22 +1,51 @@
-document.querySelectorAll('.demo-form').forEach(form=>form.addEventListener('submit',async e=>{
- e.preventDefault();
- const button=form.querySelector('button'),status=form.querySelector('.form-result');
- if(button.disabled)return;
- button.disabled=true;
- status.textContent='Sending…';
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
- try{
-  const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'},signal:controller.signal});
-  const data=await res.json();
-  if(!res.ok||data.errors||data.ok===false)throw Error();
+// Only a confirmed Formspree response counts as a lead. Never send form contents to GA4.
+const wolfpakFormTypes={
+ '/consultation.html':'consultation',
+ '/market-readiness.html':'market_readiness',
+ '/distribution-guide.html':'distribution_guide',
+ '/first-ship-guide.html':'first_ship_guide',
+ '/us-retail-guide.html':'us_retail_guide',
+ '/food-beverage-broker.html':'brokerage',
+ '/retail-club-development.html':'retail_club_development',
+ '/retail-buyers.html':'retail_buyers',
+ '/distribution-partners.html':'distribution_partners',
+ '/us-market-entry.html':'us_market_entry',
+ '/international-expansion.html':'international_expansion',
+ '/startup-services':'startup_services',
+ '/startup-services.html':'startup_services',
+ '/strategic-capital.html':'strategic_capital'
+};
+document.querySelectorAll('.demo-form, form[data-lead-form]').forEach(form=>{
+ const button=form.querySelector('[type=submit]'),status=form.querySelector('.form-result');
+ if(!button||!status)return;
+ let submitting=false,sent=false;
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(submitting||sent||button.disabled||!form.reportValidity())return;
+  submitting=true;
+  button.disabled=true;
+  status.textContent='Sending…';
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+  try{
+   const res=await fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'},signal:controller.signal});
+   const data=await res.json();
+   if(!res.ok||!data||data.errors||data.ok===false)throw Error('Unconfirmed delivery');
+  }catch{
+   submitting=false;
+   button.disabled=false;
+   status.textContent='Could not confirm delivery. Please try again or email info@wolfpakbrands.com.';
+   return;
+  }finally{clearTimeout(timer)}
+  sent=true;
+  submitting=false;
   status.textContent='Thank you. We received your inquiry.';
   button.textContent='Sent';
-  if(typeof gtag==='function')gtag('event','generate_lead',{form_type:'consultation'});
- }catch{
-  button.disabled=false;
-  status.textContent='Could not confirm delivery. Please try again or email info@wolfpakbrands.com.';
- }finally{clearTimeout(timer)}
-}));
+  try{
+   const formType=wolfpakFormTypes[window.location.pathname]||'consultation';
+   if(typeof gtag==='function')gtag('event','generate_lead',{send_to:'G-KL37H24170',form_type:formType});
+  }catch{}
+ });
+});
 if(document.getElementById('band')){
  const boxes=[...document.querySelectorAll('.question input')];
  const fields=['origin','target','category','stage'].map(id=>document.getElementById(id));
