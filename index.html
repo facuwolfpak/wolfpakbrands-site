@@ -75,10 +75,10 @@ header{height:104px}html{scroll-padding-top:104px}@media(max-width:740px){header
 
 /* Case studies */
 .case-results{background:#fff;scroll-margin-top:120px}
-.case-results h2{margin:18px 0 30px}
+.case-results h2{margin:18px 0 16px}.results-intro{max-width:850px;margin:0 0 28px;color:#40555a;font-size:clamp(17px,1.5vw,20px);line-height:1.6}
 .case-feature{max-width:1200px;margin:0 auto}
 .case-heading{display:block;position:static;height:auto;padding:0;margin:0 0 24px;background:transparent}
-.case-heading h3{font-size:clamp(26px,3vw,42px);line-height:1.1;letter-spacing:-.045em;margin-bottom:11px}
+.case-heading h3{margin-top:10px;font-size:clamp(26px,3vw,42px);line-height:1.1;letter-spacing:-.045em;margin-bottom:11px}
 .case-heading p{font-size:clamp(16px,1.55vw,19px);line-height:1.55;color:#445357;max-width:780px}
 .case-figure{margin:0}
 .case-image-link{display:block;overflow:hidden;border:1px solid #dbe3e2;border-radius:14px;background:#faf8f3}
@@ -92,20 +92,19 @@ header{height:104px}html{scroll-padding-top:104px}@media(max-width:740px){header
 .case-full-size{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:740px){.case-results h2{margin:14px 0 25px}.case-market-summary{grid-template-columns:1fr;gap:13px}.case-image-link{border-radius:9px}.case-heading{margin-bottom:17px}.case-actions{gap:13px}.case-full-size{display:inline-block}}
 
-.results-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1200px;margin:0 auto 44px;padding:24px 0;background:#f2f6f5;border:1px solid #dce5e3;border-radius:14px;list-style:none}
+.results-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1200px;margin:0 auto 44px;padding:24px 0;background:#f2f6f5;border:1px solid #dce5e3;border-radius:14px;list-style:none}
 .results-metrics>div{padding:4px clamp(12px,2vw,30px);border-right:1px solid #d9e2e1;min-width:0}
 .results-metrics>div:last-child{border-right:0}.results-metrics dt{font-size:clamp(33px,3.7vw,59px);font-weight:700;line-height:1;letter-spacing:-.055em;color:#092733;margin-bottom:9px;font-variant-numeric:tabular-nums}.results-metrics dd{font-size:14px;line-height:1.4;color:#40555a;margin:0}
 .result-more{max-width:1200px;margin:48px auto 0}.result-more>h3{font-size:clamp(26px,3vw,39px);line-height:1.15;letter-spacing:-.04em;margin:0 0 22px}
 .result-kehe{background:#092733;color:#fff;padding:clamp(23px,3vw,38px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;border-radius:14px;margin:0 0 18px}
-.result-kehe .result-region{color:#ffab91}.result-kehe h4{font-size:clamp(29px,4vw,48px);line-height:1.06;letter-spacing:-.05em;margin:10px 0 0}.result-kehe p{font-size:18px;line-height:1.55;color:#ecf3f4;margin:0}.result-kehe small{display:block;font-size:13px;color:#c0d6dc;margin-top:12px}
-.result-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.result-card{display:flex;flex-direction:column;align-items:start;border:1px solid #dce5e3;border-radius:14px;padding:clamp(20px,2.4vw,30px);min-width:0;background:#fff}
+.result-kehe .result-region{color:#ffab91}.result-kehe h3{font-size:clamp(29px,4vw,48px);line-height:1.06;letter-spacing:-.05em;margin:10px 0 0}.result-kehe p{font-size:18px;line-height:1.55;color:#ecf3f4;margin:0}.result-kehe small{display:block;font-size:13px;color:#c0d6dc;margin-top:12px}
+.result-retail{border:1px solid #dce5e3;border-radius:14px;padding:clamp(23px,3vw,38px);background:#fff}.result-retail>h3{font-size:clamp(26px,3vw,39px);line-height:1.1;letter-spacing:-.045em;margin:10px 0 12px}.result-retail>p{color:#40555a;font-size:17px;line-height:1.55;max-width:780px}.result-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px;padding-top:24px;border-top:1px solid #dce5e3}
+.result-card{min-width:0}.result-card+.result-card{border-left:1px solid #dce5e3;padding-left:24px}
 .result-logo{height:62px;width:134px;object-fit:contain;object-position:left center;margin-bottom:18px}
 .result-region{font-size:12px;font-weight:700;letter-spacing:.095em;color:#ad3711;text-transform:uppercase}
 .result-card h4{font-size:clamp(22px,2vw,28px);line-height:1.15;letter-spacing:-.035em;margin:9px 0 12px}.result-card p{font-size:16px;color:#40555a;line-height:1.55;margin:0}
 .result-industry{margin-top:20px;font-size:14px;color:#40555a}.result-industry a{text-decoration:underline;text-underline-offset:3px}.result-more .case-actions{margin-top:25px}
-@media(max-width:920px){.result-card-grid{grid-template-columns:1fr 1fr}.result-card:last-child{grid-column:1/-1}}
-@media(max-width:740px){.results-metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin-bottom:28px}.results-metrics>div{padding:20px 16px}.results-metrics>div:nth-child(2){border-right:0}.results-metrics>div:nth-child(-n+2){border-bottom:1px solid #d9e2e1}.result-kehe{grid-template-columns:1fr;gap:15px}.result-card-grid{grid-template-columns:1fr}.result-more{margin-top:34px}.result-card:last-child{grid-column:auto}}
+@media(max-width:740px){.results-metrics{grid-template-columns:repeat(2,minmax(0,1fr));padding:0;margin-bottom:28px}.results-metrics>div{padding:20px 16px}.results-metrics>div:nth-child(2){border-right:0}.result-kehe{grid-template-columns:1fr;gap:15px}.result-card-grid{grid-template-columns:1fr}.result-more{margin-top:34px}.result-card+.result-card{border-left:0;padding-left:0;border-top:1px solid #dce5e3;padding-top:24px}}
 </style><link rel="stylesheet" href="/assets/growth.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Wolfpak Brands LLC", "url": "https://www.wolfpakbrands.com/", "email": "info@wolfpakbrands.com", "telephone": "+1-786-399-7546", "description": "Food and beverage brokerage and international commercial development based in Miami, Florida."}</script><meta property="og:title" content="Food &amp; Beverage Brokers | US Market Entry &amp; Global Sales | Wolfpak Brands"><meta property="og:description" content="Wolfpak Brands is a Miami-based food and beverage brokerage and international sales partner helping CPG brands enter US retail, build distributor networks and expand globally."><meta property="og:url" content="https://www.wolfpakbrands.com/"><meta property="og:type" content="website"><meta property="og:image" content="https://www.wolfpakbrands.com/assets/5cbfc9ac7663d11e.webp"><link rel="alternate" hreflang="en" href="https://www.wolfpakbrands.com/"><link rel="alternate" hreflang="es" href="https://www.wolfpakbrands.com/es.html"><link rel="alternate" hreflang="pt" href="https://www.wolfpakbrands.com/pt.html"><link rel="alternate" hreflang="x-default" href="https://www.wolfpakbrands.com/"></head><body id="home">
 <div class="welcome" role="group" aria-label="Hello in twelve languages"><div class="ribbon"><div class="greetings"><span lang="en" dir="auto">Hello</span><span lang="es" dir="auto">Hola</span><span lang="fr" dir="auto">Bonjour</span><span lang="it" dir="auto">Ciao</span><span lang="pt" dir="auto">Olá</span><span lang="de" dir="auto">Hallo</span><span lang="ja" dir="auto">こんにちは</span><span lang="ko" dir="auto">안녕하세요</span><span lang="zh" dir="auto">你好</span><span lang="th" dir="auto">สวัสดี</span><span lang="ar" dir="auto">مرحبا</span><span lang="he" dir="auto">שלום</span></div></div></div>
 <header><a class="logo" href="#home"><img src="/assets/5cbfc9ac7663d11e.webp" alt="Wolfpak Brands — Boldly Around the World" width="1536" height="1275"></a><nav id="nav"><a href="#brands">Our brands</a><a href="#growth">Services</a><a href="#results">Results</a><a href="/resources.html">Resources</a><a href="#markets">Markets</a><a href="#shows">Food shows</a><a href="#about">About</a></nav><button class="btn" onclick="inquire()">Let's talk</button><button class="menu" aria-label="Menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded',document.querySelector('nav').classList.toggle('open'))">☰</button></header>
@@ -117,15 +116,14 @@ header{height:104px}html{scroll-padding-top:104px}@media(max-width:740px){header
 <details><summary>For retail buyers</summary><p>We source products for your category and compare direct supply with local distribution to find a workable landed cost.</p></details></div></section>
 <section id="results" class="case-results" aria-labelledby="results-heading">
   <div class="tag">Our results</div>
-  <h2 id="results-heading">Global expansion in action<em>.</em></h2>
+  <h2 id="results-heading">Best practices in action<em>.</em></h2>
+  <p class="results-intro">Every brand has a different growth journey. Here are three selected examples of the many projects across our portfolio, illustrating how we expand market reach, improve profitability and build sustainable retail distribution.</p>
   <dl class="results-metrics" aria-label="Wolfpak at a glance">
-    <div><dt>26</dt><dd>Brands in our portfolio</dd></div>
+    <div><dt>25+</dt><dd>Brands in our portfolio</dd></div>
     <div><dt>55+</dt><dd>Years of combined experience</dd></div>
-    <div><dt>8</dt><dd>Yellowbird international markets in 2026</dd></div>
-    <div><dt>5</dt><dd>Panamanian retail chains listing Casbah by July 2026</dd></div>
   </dl>
   <article class="case-feature" aria-labelledby="yellowbird-case-title">
-    <header class="case-heading"><div><h3 id="yellowbird-case-title">Yellowbird: 2026 global expansion</h3><p>Now available globally. Wolfpak supports Yellowbird’s international growth, with eight international markets in its 2026 footprint and six planned market entries for 2027.</p></div></header>
+    <header class="case-heading"><div><div class="result-region">Best practice · International expansion</div><h3 id="yellowbird-case-title">Yellowbird: building a global footprint</h3><p>Now available globally. Wolfpak supports Yellowbird’s international growth, with eight international markets in its 2026 footprint and six planned market entries for 2027.</p></div></header>
     <figure class="case-figure">
       <a class="case-image-link" href="/assets/yellowbird-global-expansion-2026.webp" target="_blank" rel="noopener noreferrer" aria-label="View the full-size Yellowbird global expansion graphic (opens in a new tab)">
         <img src="/assets/yellowbird-global-expansion-2026.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Yellowbird global expansion: eight international markets in 2026 and six planned market entries in 2027, powered by Wolfpak Brands. The USA is shown as the home market and excluded from Wolfpak's results.">
@@ -138,31 +136,29 @@ header{height:104px}html{scroll-padding-top:104px}@media(max-width:740px){header
     <div class="case-actions"><button type="button" class="btn primary" onclick="resultsInquire('yellowbird')">Discuss your brand’s expansion</button><a class="case-full-size" href="/assets/yellowbird-global-expansion-2026.webp" target="_blank" rel="noopener noreferrer">View full-size graphic</a></div>
   </article>
   <div class="result-more">
-    <h3>More results from our work<em>.</em></h3>
     <article class="result-kehe" id="kehe-profitability" aria-labelledby="kehe-heading">
-      <div><div class="result-region">United States · Commercial turnaround</div><h4 id="kehe-heading">From loss-making to profitable<em>.</em></h4></div>
+      <div><div class="result-region">Best practice · Account profitability</div><h3 id="kehe-heading">A KeHE account: from loss-making to profitable<em>.</em></h3></div>
       <div><p>Wolfpak helped a food brand turn its loss-making KeHE distribution account into a profitable one. The result demonstrates our focus on profitable growth, not just getting products listed.</p><small>Client identity and commercial figures withheld for confidentiality.</small></div>
     </article>
-    <div class="result-card-grid">
-      <article class="result-card" aria-labelledby="casbah-panama-heading">
-        <img class="result-logo" src="/assets/c6a03e2168a3ca51.png" alt="Casbah" loading="lazy" decoding="async">
-        <span class="result-region">Panama · 2026</span>
-        <h4 id="casbah-panama-heading">From market entry to retail distribution</h4>
-        <p>Working with Felipe Motta, Wolfpak helped Casbah develop its Panamanian retail presence, achieving listings across five retail chains by July 2026 and generating repeat orders.</p>
-      </article>
-      <article class="result-card" aria-labelledby="bep-mexico-heading">
-        <img class="result-logo" src="/assets/f34c475e27de6e24.png" alt="Big Easy Pop" loading="lazy" decoding="async">
-        <span class="result-region">Mexico · 2026</span>
-        <h4 id="bep-mexico-heading">Building repeat business</h4>
-        <p>Wolfpak helped Big Easy Pop enter H-E-B Mexico, securing initial and repeat purchase orders during 2026.</p>
-      </article>
-      <article class="result-card" aria-labelledby="bep-chile-heading">
-        <img class="result-logo" src="/assets/f34c475e27de6e24.png" alt="Big Easy Pop" loading="lazy" decoding="async">
-        <span class="result-region">Chile · 2026</span>
-        <h4 id="bep-chile-heading">Opening a new international market</h4>
-        <p>Wolfpak supported Big Easy Pop’s first commercial order for Cencosud Chile, reaching its distribution center and establishing the foundation for retail rollout.</p>
-      </article>
-    </div>
+    <article class="result-retail" aria-labelledby="retail-execution-heading">
+      <div class="result-region">Best practice · Retail execution</div>
+      <h3 id="retail-execution-heading">Building distribution and repeat business<em>.</em></h3>
+      <p>Successful market entry goes beyond the first listing. We work with distributors and retailers to develop new channels, support initial orders and build the foundation for recurring business.</p>
+      <div class="result-card-grid">
+        <div class="result-card">
+          <img class="result-logo" src="/assets/f34c475e27de6e24.png" alt="Big Easy Pop" loading="lazy" decoding="async">
+          <span class="result-region">Mexico &amp; Chile · 2026</span>
+          <h4>Big Easy Pop</h4>
+          <p>Wolfpak helped Big Easy Pop secure initial and repeat purchase orders with H-E-B Mexico and supported its first commercial order for Cencosud Chile, delivered to its distribution center as the foundation for retail rollout.</p>
+        </div>
+        <div class="result-card">
+          <img class="result-logo" src="/assets/c6a03e2168a3ca51.png" alt="Casbah" loading="lazy" decoding="async">
+          <span class="result-region">Panama · 2026</span>
+          <h4>Casbah</h4>
+          <p>Working with Felipe Motta, Wolfpak helped Casbah achieve listings across five Panamanian retail chains by July 2026 and generate repeat orders.</p>
+        </div>
+      </div>
+    </article>
     <p class="result-industry">Industry presence: Americas Food &amp; Beverage Show, Miami, 2026 — <a href="https://s1.goeshow.com/atec/amfoodbev/2026/exhibitor_list.cfm?print_dialog=&amp;xemail=&amp;xprint=" target="_blank" rel="noopener noreferrer">official exhibitor listing, booth 620</a>.</p>
     <div class="case-actions"><button type="button" class="btn primary" onclick="resultsInquire('more_results')">Let's discuss your growth opportunity</button></div>
   </div>
