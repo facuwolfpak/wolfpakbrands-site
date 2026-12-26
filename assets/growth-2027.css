@@ -16,3 +16,7 @@
 @media(max-width:1100px){.localized header nav{gap:11px;font-size:13px}}
 @media(min-width:741px) and (max-width:900px){.localized header nav{gap:12px}.localized header .lang-switch{display:none}}
 @media(max-width:740px){.localized header .btn{max-width:160px}}
+
+/* Small-screen image delivery and a non-overlapping accessible market selector. */
+#about img{height:auto}
+@media(max-width:740px){.hero{background-image:linear-gradient(0deg,#021923 2%,#021923dc 39%,transparent 79%),url(/assets/wolfpak-hero-mobile.webp)}.map-marker{display:none!important}}
