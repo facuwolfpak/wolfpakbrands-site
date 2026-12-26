@@ -367,4 +367,26 @@ shows.forEach(([name,city,month,abbr,start,end,venue])=>{
 const greetingCopy=$('.greetings').cloneNode(true);
 greetingCopy.setAttribute('aria-hidden','true');
 $('.ribbon').append(greetingCopy);
-</script></body></html>
+</script>
+<script>
+  // Map previously shared section links to the equivalent sections of the redesigned site.
+  (() => {
+    const aliases = new Map([
+      ['#who-we-help', '#growth'], ['#audience', '#growth'],
+      ['#services', '#growth'], ['#what-we-do', '#work'],
+      ['#strategy', '#work'], ['#why-wolfpak', '#about']
+    ]);
+    function resolveOldSection() {
+      const target = aliases.get(window.location.hash);
+      if (!target) return;
+      const section = document.querySelector(target);
+      if (!section) return;
+      history.replaceState(history.state, '', window.location.pathname + window.location.search + target);
+      section.scrollIntoView({block: 'start'});
+    }
+    window.addEventListener('hashchange', resolveOldSection);
+    if (document.readyState === 'complete') resolveOldSection();
+    else window.addEventListener('load', resolveOldSection, {once: true});
+  })();
+</script>
+</body></html>
