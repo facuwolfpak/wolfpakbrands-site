@@ -293,9 +293,9 @@ categories.forEach((name,i)=>{
 function filter(n){
  active=n;
  Array.from(tabs.children).forEach((btn,i)=>btn.setAttribute('aria-expanded',i+1===n));
- const selected=(n?group(n):brands).slice().sort((a,b)=>Number(!!quotes[b[0]])-Number(!!quotes[a[0]]));
+ const selected=(n?group(n):[]).slice().sort((a,b)=>Number(!!quotes[b[0]])-Number(!!quotes[a[0]]));
  const panel=$('#products');
- panel.hidden=false;
+ panel.hidden=n===0;
  panel.setAttribute('aria-label',categories[n-1]||'Brands');
  panel.innerHTML=selected.map(([name,id,category,url])=>{
    const quote=quotes[name];
