@@ -19,11 +19,17 @@ document.querySelectorAll('.demo-form, form[data-lead-form]').forEach(form=>{
  const button=form.querySelector('[type=submit]'),status=form.querySelector('.form-result');
  if(!button||!status)return;
  let submitting=false,sent=false;
+ const reset=form.querySelector('[type=reset]'),originalLabel=button.textContent;
+ if(reset)form.addEventListener('reset',e=>{
+  if(submitting){e.preventDefault();return}
+  sent=false;button.disabled=false;button.textContent=originalLabel;status.textContent='';
+ });
  form.addEventListener('submit',async e=>{
   e.preventDefault();
   if(submitting||sent||button.disabled||!form.reportValidity())return;
   submitting=true;
   button.disabled=true;
+  if(reset)reset.disabled=true;
   status.textContent='Sending…';
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
   try{
@@ -33,11 +39,14 @@ document.querySelectorAll('.demo-form, form[data-lead-form]').forEach(form=>{
   }catch{
    submitting=false;
    button.disabled=false;
+   if(reset)reset.disabled=false;
    status.textContent='Could not confirm delivery. Please try again or email info@wolfpakbrands.com.';
    return;
   }finally{clearTimeout(timer)}
-  sent=true;
   submitting=false;
+  if(reset){form.reset();reset.disabled=false;}
+  sent=true;
+  button.disabled=true;
   status.textContent='Thank you. We received your inquiry.';
   button.textContent='Sent';
   try{
@@ -49,26 +58,43 @@ document.querySelectorAll('.demo-form, form[data-lead-form]').forEach(form=>{
 if(document.getElementById('band')){
  const boxes=[...document.querySelectorAll('.question input')];
  const fields=['origin','target','category','stage'].map(id=>document.getElementById(id));
- const form=document.querySelector('.demo-form');
  const actions=['Confirm how much you can supply and when your first order can ship.','Check label and documentation requirements for your target market.','Work back from the shelf price to check freight costs and margins.','Compare direct supply with a local distributor for your target retailers.','Set a budget for samples, demos and launch promotions.'];
  const goal=document.createElement('label');
  goal.textContent='Main commercial objective';
  const choice=document.createElement('select');
+ choice.autocomplete='off';
+ const placeholder=new Option('Select an objective','',true,true);
+ placeholder.disabled=true;
+ choice.add(placeholder);
  for(const item of ['Reach retail buyers','Find a distributor','Expand existing distribution'])choice.add(new Option(item,item));
  goal.append(choice);
  fields[3].closest('.pair').after(goal);
- let previous='';
+ const next=document.getElementById('nextMarket'),gaps=document.getElementById('gaps'),heading=gaps.previousElementSibling;
+ const focusByGoal={
+  'Reach retail buyers':'List three retailers whose shoppers buy your category.',
+  'Find a distributor':'Shortlist distributors that already serve your preferred retailers.',
+  'Expand existing distribution':'Use sales from current stores to identify the next region to approach.'
+ };
  function update(){
   const [origin,target,category,stage]=fields.map(x=>x.value);
+  const complete=Boolean(origin&&target&&category&&stage&&choice.value);
+  heading.hidden=!complete;
+  if(!complete){
+   next.textContent='Choose your markets, category, business stage and commercial objective to see your tailored next steps.';
+   gaps.replaceChildren();
+   return;
+  }
   const steps=actions.filter((_,i)=>!boxes[i].checked);
-  const focus=['List three retailers whose shoppers buy your category.','Shortlist distributors that already serve your preferred retailers.','Use sales from current stores to identify the next region to approach.'][choice.selectedIndex];
-  document.getElementById('nextMarket').textContent=category+' · '+origin+' → '+target;
-  document.getElementById('gaps').replaceChildren(...[focus,...steps.slice(0,2)].map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
-  const f=form.elements;
-  f.origin.value=origin;f.target.value=target;
-  const summary=[category,stage,choice.value,...steps].join(' · ');
-  if(!f.message.value||f.message.value===previous)f.message.value=summary;
-  previous=summary;
+  next.textContent=category+' · '+origin+' → '+target;
+  gaps.replaceChildren(...[focusByGoal[choice.value],...steps.slice(0,2)].filter(Boolean).map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
  }
- [...boxes,...fields,choice].forEach(x=>x.addEventListener('change',update));update();
+ function resetAssessment(){
+  fields.forEach(field=>{field.value=''});
+  choice.value='';
+  boxes.forEach(box=>{box.checked=false});
+  update();
+ }
+ [...boxes,...fields,choice].forEach(x=>x.addEventListener('change',update));
+ document.getElementById('reset-assessment')?.addEventListener('click',resetAssessment);
+ resetAssessment();
 }
