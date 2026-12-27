@@ -1,0 +1,91 @@
+/* Shared public-site navigation and final responsive quality pass. */
+body{min-width:0;overflow-x:clip}
+[hidden]{display:none!important}
+body>.wolfpak-site-header{box-sizing:border-box;display:flex;align-items:center;gap:clamp(12px,2.2vw,44px);position:sticky;top:0;z-index:60;width:100%;min-height:92px;height:auto;padding:8px clamp(20px,4.5vw,76px);background:#fff;color:#102832;border-bottom:1px solid #e5e8e6}
+.wolfpak-site-header .logo{display:flex;align-items:center;min-height:44px;flex:0 0 auto}
+.wolfpak-site-header .logo img{display:block;width:105px;height:auto;max-height:80px;object-fit:contain}
+.wolfpak-site-header nav{margin-left:auto;display:flex;align-items:center;gap:clamp(8px,1.5vw,25px);white-space:nowrap}
+.wolfpak-site-header nav a{display:inline-flex;align-items:center;min-height:44px;color:#102832;text-decoration:none;font-weight:500}
+.wolfpak-site-header>.btn{display:inline-flex;min-height:44px;align-items:center;justify-content:center;margin-left:0;background:#102832;color:#fff;border-radius:100px;padding:11px 20px;text-decoration:none;white-space:nowrap}
+.wolfpak-site-header .menu{display:none;min-height:44px;min-width:44px;background:none;color:#102832;border:0;font-size:26px;cursor:pointer}
+body>.wolfpak-site-footer{box-sizing:border-box;display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;padding:24px clamp(20px,4.5vw,76px);border-top:1px solid #e2e7e5;background:white;color:#102832;position:static}
+.wolfpak-site-footer a{display:inline-flex;min-height:44px;align-items:center;color:inherit;text-decoration:none}
+.wolfpak-copyright{flex:1 0 100%;display:block;font-size:13px;color:#526166}
+.wolfpak-standalone-shell{display:block!important;min-height:100vh;margin:0;font-family:Arial,sans-serif;background:#f4f6f5;color:#102832}
+.wolfpak-standalone-shell main{display:block;max-width:1000px;margin:auto;min-height:40vh;padding:55px 24px}
+.wolfpak-standalone-shell main a{color:#9d421d}
+body .interior-head{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:32px;background:#102832!important;color:white;min-height:0;padding:clamp(48px,6vw,104px) clamp(20px,7vw,120px);max-width:none}
+body .interior-head:has(.interior-product){grid-template-columns:minmax(0,2fr) minmax(140px,1fr)}
+body .interior-head .interior-product{display:block;background:white;width:min(100%,330px);height:clamp(150px,24vw,300px);object-fit:contain;border-radius:12px;justify-self:end;padding:12px;box-sizing:border-box}
+body .interior-head h1{max-width:100%;color:white}
+body .interior-head p{color:#eef4f2}
+body .interior-body{box-sizing:border-box;width:100%;max-width:none;margin:0;padding:40px clamp(20px,7vw,120px) 60px}
+body .interior-body .article,body .interior-body .case-summary{max-width:960px;margin-left:0;margin-right:auto}
+body .interior-body .guide-links+.actions,body .interior-body .service-links+.actions{clear:both;margin-top:28px}
+body .interior-body .actions{gap:12px;margin-top:28px;flex-wrap:wrap}
+body .interior-body .resource-grid+h2{margin-top:40px}
+.editorial-expansion{max-width:900px;margin:40px 0;padding:0}
+.editorial-expansion h2{margin:28px 0 14px}
+.editorial-expansion p{line-height:1.7}
+.related-block{margin-top:40px;padding:24px 0 0;border-top:1px solid #dce4e0}
+.related-block h2{margin-bottom:12px;font-size:clamp(23px,3vw,34px)}
+.related-block>div{display:flex;flex-wrap:wrap;gap:8px 22px}
+.related-block a{display:inline-flex;align-items:center;min-height:44px;color:#9e411f;font-weight:600;text-decoration:underline}
+.reply-note{margin:8px 0 12px;font-size:14px}
+form .form-result:not(:empty){padding:10px 0;font-weight:600}
+button,summary,select,input:not([type=checkbox]):not([type=radio]),a.btn,.service-links a,.guide-links a,.resource-card a,.case-read-link,.related-block a{min-height:44px}
+a.btn,.service-links a,.guide-links a,.resource-card a,.case-read-link{display:inline-flex;align-items:center}
+.resource-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#questions{padding-bottom:48px!important;margin-bottom:0!important}
+#contact{margin-top:0!important}
+.testimonial-track{align-items:stretch;scroll-snap-type:x mandatory}
+.testimonial-track .testimonial-card{height:auto!important;min-height:0!important;display:flex;flex-direction:column;gap:14px;box-sizing:border-box}
+.testimonial-card .testimonial-logo{height:64px!important;min-height:64px!important;display:flex;align-items:center;justify-content:center}
+.testimonial-card blockquote{flex:1;min-height:0!important;display:flex;flex-direction:column;margin:0!important}
+.testimonial-card blockquote p{display:block!important;overflow:visible!important;line-clamp:unset!important;-webkit-line-clamp:unset!important;flex:1}
+.testimonial-card blockquote footer{margin-top:auto!important;padding:14px 0 0!important;min-height:0;display:flex;flex-direction:column;align-items:flex-start}
+.testimonial-dots{display:none}
+.mobile-reveal{display:none}
+@media(min-width:1100px){.testimonial-track .testimonial-card{flex-basis:calc((100% - 32px)/3)}}
+@media(max-width:1050px){
+body>.wolfpak-site-header{min-height:76px;padding:7px 20px;gap:10px}
+.wolfpak-site-header .logo img{width:82px;max-height:64px}
+.wolfpak-site-header>.btn{margin-left:auto}
+.wolfpak-site-header .menu{display:inline-flex;align-items:center;justify-content:center;margin:0}
+.wolfpak-site-header nav{display:none;position:absolute;left:0;right:0;top:100%;padding:12px 20px;background:#fff;margin:0;box-shadow:0 12px 20px #0001}
+.wolfpak-site-header nav.open{display:grid;grid-template-columns:1fr;gap:0}
+.wolfpak-site-header nav a{min-height:44px}
+}
+@media(max-width:740px){
+body .interior-head{grid-template-columns:minmax(0,1fr)!important;padding:40px 20px;gap:18px}
+body .interior-head .interior-product{justify-self:start;height:142px;width:142px}
+body .interior-body{padding:30px 20px 48px}
+body .assessment-layout{grid-template-columns:minmax(0,1fr)!important}
+body .assessment-layout .pair,body #readiness-pdf .pair{grid-template-columns:minmax(0,1fr)!important;display:grid!important;gap:12px}
+body .assessment-layout select,body .assessment-layout label{min-width:0;width:100%;max-width:100%;box-sizing:border-box}
+body .hero{min-height:0;padding-top:clamp(92px,28vw,165px);padding-bottom:36px;background-size:cover,auto 65%;background-position:center,75% top;justify-content:flex-end}
+body .hero h1{font-size:clamp(43px,12.15vw,72px);line-height:1.02;margin:18px 0;max-width:100%;letter-spacing:-.06em}
+body .hero h1 br{display:none}
+body .hero p{max-width:100%}
+#products:not(.mobile-expanded):not(.filter-active)>.brand:nth-child(n+13),#products:not(.mobile-expanded):not(.filter-active)>.brand-invite,#events:not(.mobile-expanded)>button:nth-child(n+6){display:none!important}
+.mobile-reveal:not([hidden]){display:inline-flex!important;margin-top:18px;min-height:44px;justify-content:center;align-items:center}
+body .method-steps{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;max-width:100%;gap:12px;padding-bottom:12px}
+body .method-steps>li{flex:0 0 80%;min-width:0;scroll-snap-align:start}
+body .result-card{min-width:0}
+body .result-card .result-logo{display:block;margin:0 0 10px}
+body .result-card .result-region{display:block;width:100%;white-space:nowrap;letter-spacing:.045em;font-size:clamp(10px,3.05vw,13px);text-align:left;margin:0 0 12px}
+#testimonials{padding-block:46px!important}
+.testimonial-track .testimonial-card{flex-basis:100%;padding:19px;gap:12px}
+.testimonial-card .testimonial-logo{height:58px!important;min-height:58px!important}
+.testimonial-card blockquote footer{gap:4px}
+.testimonial-dots{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:4px}
+.testimonial-dots button{min-width:44px;min-height:44px;padding:0;border:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.testimonial-dots button:before{content:"";width:9px;height:9px;border-radius:50%;background:#bec9c7}
+.testimonial-dots button[aria-current=true]:before{background:#c85b2d}
+.resource-grid{grid-template-columns:minmax(0,1fr)!important}
+body #questions{padding-bottom:32px!important}
+body #contact{padding-top:36px}
+body .wolfpak-site-footer{gap:0 14px;padding:20px}
+body .related-block>div{display:grid;gap:0}
+}
+@media(min-width:741px) and (max-width:1050px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
