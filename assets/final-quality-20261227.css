@@ -89,3 +89,13 @@ body .wolfpak-site-footer{gap:0 14px;padding:20px}
 body .related-block>div{display:grid;gap:0}
 }
 @media(min-width:741px) and (max-width:1050px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Final form layout: label above each control; pairs collapse cleanly on narrow screens. */
+form:not([hidden]) .pair,.assessment-layout .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+form:not([hidden]) label,.assessment-layout label:not(.question){display:block;min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+form label>input:not([type=checkbox]):not([type=radio]):not([type=hidden]),form label>select,form label>textarea,.assessment-layout label:not(.question)>select{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin-top:6px}
+form select,.assessment-layout select{padding-right:34px}
+@media(max-width:740px){
+form:not([hidden]) .pair,.assessment-layout .pair{grid-template-columns:minmax(0,1fr)!important;gap:4px}
+form:not([hidden]) label,.assessment-layout label:not(.question){width:100%}
+}

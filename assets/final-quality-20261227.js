@@ -15,6 +15,23 @@
   const cards=[...track.querySelectorAll('.testimonial-card')];
   const update=()=>{let index=0,distance=Infinity;cards.forEach((card,i)=>{const dx=Math.abs(card.offsetLeft-cards[0].offsetLeft-track.scrollLeft);if(dx<distance){distance=dx;index=i}});[...dots.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===index)))};
   cards.forEach((card,i)=>{const button=document.createElement('button');button.type='button';button.setAttribute('aria-label','Show testimonial '+(i+1));button.addEventListener('click',()=>track.scrollTo({left:card.offsetLeft-cards[0].offsetLeft,behavior:'smooth'}));dots.append(button)});
-  track.addEventListener('scroll',update,{passive:true});update();
+  const mobile=window.matchMedia('(max-width:740px)');
+  let frame;
+  const resizeTrack=()=>{
+   if(!mobile.matches){track.style.height='';return}
+   const left=track.scrollLeft;
+   const first=cards[0]?.offsetLeft||0;
+   const active=cards.reduce((best,card)=>Math.abs(card.offsetLeft-first-left)<Math.abs(best.offsetLeft-first-left)?card:best,cards[0]);
+   if(!active)return;
+   const style=getComputedStyle(track);
+   const extra=['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((sum,key)=>sum+(parseFloat(style[key])||0),0);
+   track.style.height=Math.ceil(active.getBoundingClientRect().height+extra)+'px';
+  };
+  const schedule=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{update();resizeTrack()})};
+  track.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  if('ResizeObserver' in window){const observer=new ResizeObserver(schedule);cards.forEach(card=>observer.observe(card))}
+  if(document.fonts?.ready)document.fonts.ready.then(schedule);
+  schedule();
  }
 })();
